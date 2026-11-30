@@ -165,25 +165,80 @@
       </div>
     </div>
 
-       <!-- Daily Summary Cards -->
-    <section aria-label="Daily Totals" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-  <div class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-emerald-500 p-4 shadow-sm">
-    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Calories</p>
-    <p id="total-calories" class="mt-1 text-2xl font-extrabold text-slate-900">0 <span class="text-sm font-normal text-slate-500">kcal</span></p>
-  </div>
-  <div class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-amber-500 p-4 shadow-sm">
-    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Carbs</p>
-    <p id="total-carbs" class="mt-1 text-2xl font-extrabold text-slate-900">0 <span class="text-sm font-normal text-slate-500">g</span></p>
-  </div>
-  <div class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-sky-500 p-4 shadow-sm">
-    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Protein</p>
-    <p id="total-protein" class="mt-1 text-2xl font-extrabold text-slate-900">0 <span class="text-sm font-normal text-slate-500">g</span></p>
-  </div>
-  <div class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-violet-500 p-4 shadow-sm">
-    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Meals Logged</p>
-    <p id="total-meals" class="mt-1 text-2xl font-extrabold text-slate-900">0</p>
-  </div>
-</section>
+               <!-- Daily Summary Cards -->
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Daily Macro Goals</h2>
+          <button
+            type="button"
+            id="edit-goals-btn"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-50 transition"
+          >
+            🎯 Edit Goals
+          </button>
+        </div>
+
+        <!-- Inline Custom Goals Editor (Hidden by default) -->
+        <div id="goals-editor-panel" class="hidden mb-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="goal-calories-input" class="block text-xs font-medium text-slate-700 mb-1">Calorie Goal (kcal)</label>
+              <input id="goal-calories-input" type="number" min="500" max="10000" step="50" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="goal-carbs-input" class="block text-xs font-medium text-slate-700 mb-1">Carbs Goal (g)</label>
+              <input id="goal-carbs-input" type="number" min="10" max="1500" step="5" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="goal-protein-input" class="block text-xs font-medium text-slate-700 mb-1">Protein Goal (g)</label>
+              <input id="goal-protein-input" type="number" min="10" max="600" step="5" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none" />
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-end gap-2">
+            <button type="button" id="cancel-goals-btn" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+            <button type="button" id="save-goals-btn" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700">Save Goals</button>
+          </div>
+        </div>
+
+        <section aria-label="Daily Totals" class="mb-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Calories</p>
+              <span id="calories-pct-label" class="text-xs font-semibold text-emerald-600">0%</span>
+            </div>
+            <p id="total-calories" class="mt-1 text-2xl font-bold text-slate-900">0 kcal</p>
+            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div id="calories-progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Carbs</p>
+              <span id="carbs-pct-label" class="text-xs font-semibold text-amber-600">0%</span>
+            </div>
+            <p id="total-carbs" class="mt-1 text-2xl font-bold text-slate-900">0 g</p>
+            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div id="carbs-progress-bar" class="h-full rounded-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Protein</p>
+              <span id="protein-pct-label" class="text-xs font-semibold text-sky-600">0%</span>
+            </div>
+            <p id="total-protein" class="mt-1 text-2xl font-bold text-slate-900">0 g</p>
+            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div id="protein-progress-bar" class="h-full rounded-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Meals Logged</p>
+            <p id="total-meals" class="mt-1 text-2xl font-bold text-slate-900">0</p>
+            <p class="mt-2 text-xs text-slate-400">Today's entries</p>
+          </div>
+        </section>
     <div class="mb-6 flex justify-end">
   <button
     type="button"
@@ -545,6 +600,47 @@
     const totalMealsEl = document.getElementById('total-meals');
     const logCountBadgeEl = document.getElementById('log-count-badge');
     const tableBody = document.getElementById('meal-table-body');
+          // Customizable Daily Macro Goals
+      const GOALS_STORAGE_KEY = 'dayplate_macro_goals';
+      const DEFAULT_GOALS = { calories: 2000, carbs: 250, protein: 150 };
+      let macroGoals = loadJson(GOALS_STORAGE_KEY, DEFAULT_GOALS);
+
+      const editGoalsBtn = document.getElementById('edit-goals-btn');
+      const goalsEditorPanel = document.getElementById('goals-editor-panel');
+      const goalCaloriesInput = document.getElementById('goal-calories-input');
+      const goalCarbsInput = document.getElementById('goal-carbs-input');
+      const goalProteinInput = document.getElementById('goal-protein-input');
+      const saveGoalsBtn = document.getElementById('save-goals-btn');
+      const cancelGoalsBtn = document.getElementById('cancel-goals-btn');
+
+      const caloriesPctLabel = document.getElementById('calories-pct-label');
+      const carbsPctLabel = document.getElementById('carbs-pct-label');
+      const proteinPctLabel = document.getElementById('protein-pct-label');
+      const caloriesProgressBar = document.getElementById('calories-progress-bar');
+      const carbsProgressBar = document.getElementById('carbs-progress-bar');
+      const proteinProgressBar = document.getElementById('protein-progress-bar');
+
+      editGoalsBtn.addEventListener('click', () => {
+        goalCaloriesInput.value = macroGoals.calories;
+        goalCarbsInput.value = macroGoals.carbs;
+        goalProteinInput.value = macroGoals.protein;
+        goalsEditorPanel.classList.toggle('hidden');
+      });
+
+      cancelGoalsBtn.addEventListener('click', () => {
+        goalsEditorPanel.classList.add('hidden');
+      });
+
+      saveGoalsBtn.addEventListener('click', () => {
+        const cal = Math.max(500, Number(goalCaloriesInput.value) || DEFAULT_GOALS.calories);
+        const carbs = Math.max(10, Number(goalCarbsInput.value) || DEFAULT_GOALS.carbs);
+        const protein = Math.max(10, Number(goalProteinInput.value) || DEFAULT_GOALS.protein);
+        macroGoals = { calories: Math.round(cal), carbs: Math.round(carbs), protein: Math.round(protein) };
+        saveJson(GOALS_STORAGE_KEY, macroGoals);
+        goalsEditorPanel.classList.add('hidden');
+        renderApp();
+      });
+
 
     const exportCsvBtn = document.getElementById('export-csv-btn');
     const clearAllBtn = document.getElementById('clear-all-btn');
@@ -946,9 +1042,22 @@
             if (window.renderWeekStrip) window.renderWeekStrip();
       const totals = computeTotals(meals);
 
-      totalCaloriesEl.innerHTML = `${Math.round(totals.calories)} <span class="text-sm font-normal text-slate-500">kcal</span>`;
-      totalCarbsEl.innerHTML = `${totals.carbs.toFixed(1).replace(/\.0$/, '')} <span class="text-sm font-normal text-slate-500">g</span>`;
-      totalProteinEl.innerHTML = `${totals.protein.toFixed(1).replace(/\.0$/, '')} <span class="text-sm font-normal text-slate-500">g</span>`;
+              totalCaloriesEl.innerHTML = `${Math.round(totals.calories)} <span class="text-sm font-normal text-slate-400">/ ${macroGoals.calories} kcal</span>`;
+        totalCarbsEl.innerHTML = `${totals.carbs.toFixed(1)} <span class="text-sm font-normal text-slate-400">/ ${macroGoals.carbs} g</span>`;
+        totalProteinEl.innerHTML = `${totals.protein.toFixed(1)} <span class="text-sm font-normal text-slate-400">/ ${macroGoals.protein} g</span>`;
+
+        const calPct = Math.round((totals.calories / macroGoals.calories) * 100);
+        const carbsPct = Math.round((totals.carbs / macroGoals.carbs) * 100);
+        const proteinPct = Math.round((totals.protein / macroGoals.protein) * 100);
+
+        caloriesPctLabel.textContent = `${calPct}%`;
+        carbsPctLabel.textContent = `${carbsPct}%`;
+        proteinPctLabel.textContent = `${proteinPct}%`;
+
+        caloriesProgressBar.style.width = `${Math.min(calPct, 100)}%`;
+        carbsProgressBar.style.width = `${Math.min(carbsPct, 100)}%`;
+        proteinProgressBar.style.width = `${Math.min(proteinPct, 100)}%`;
+
       totalMealsEl.textContent = String(meals.length);
       logCountBadgeEl.textContent = `${meals.length} ${meals.length === 1 ? 'entry' : 'entries'}`;
 
