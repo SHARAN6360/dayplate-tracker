@@ -2012,6 +2012,51 @@ updateTimeGreeting();
       }
 
       window.open(MONETAG_SMARTLINK, "_blank", "noopener,noreferrer");
+            localStorage.setItem(UNLOCK_KEY, "true");
+      if (label) label.textContent = "Protein Hacks";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+
+    // 1-Tap Add to Custom Presets
+    document.querySelectorAll(".add-cheat-preset").forEach((addBtn) => {
+      addBtn.addEventListener("click", () => {
+        const name = addBtn.dataset.presetName;
+        const calories = Number(addBtn.dataset.presetCal);
+        const carbs = Number(addBtn.dataset.presetCarbs);
+        const protein = Number(addBtn.dataset.presetProtein);
+
+        let existing = [];
+        try {
+          const raw = JSON.parse(localStorage.getItem(PRESETS_KEY));
+          if (Array.isArray(raw)) existing = raw;
+        } catch (e) {}
+
+        if (!existing.some((item) => item.name === name)) {
+          existing.push({ name, calories, carbs, protein });
+          localStorage.setItem(PRESETS_KEY, JSON.stringify(existing));
+        }
+
+        addBtn.textContent = "✓ Added";
+        addBtn.disabled = true;
+        addBtn.className = "shrink-0 font-bold text-slate-300 bg-slate-700 px-2.5 py-1.5 rounded-lg cursor-default";
+      });
+    });
+
+    const closeModal = () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      if (typeof renderCustomPresets === "function") renderCustomPresets();
+    };
+
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    if (doneBtn) doneBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+  })();
+</script>
+<!-- END: Floating Reward Button -->
 
 
 </body>
