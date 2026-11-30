@@ -1842,6 +1842,173 @@ function updateTimeGreeting() {
 updateTimeGreeting();
 
 </script>
+<!-- START: Floating Reward Button + Veg/Non-Veg Cheat Sheet + GA4 Ad Tracking -->
+<button id="side-reward-btn"
+   type="button"
+   class="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex items-center gap-2 bg-gradient-to-b from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs px-2.5 py-3.5 rounded-l-xl shadow-lg shadow-orange-950/60 border-l border-y border-amber-200/50 transition-all duration-200 hover:pr-4 cursor-pointer"
+   style="writing-mode: vertical-rl; text-orientation: mixed;">
+  <i class="fa-solid fa-gift text-sm animate-bounce" style="writing-mode: horizontal-tb;"></i>
+  <span id="side-reward-label" class="tracking-wide uppercase">Free Protein Hacks</span>
+</button>
+
+<!-- Reward Modal -->
+<div id="reward-cheat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl text-slate-100 relative">
+    <button id="close-reward-modal" type="button" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white text-lg w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 cursor-pointer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="flex items-center gap-2.5 mb-2.5">
+      <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold px-2.5 py-1 rounded-full">
+        <i class="fa-solid fa-unlock mr-1"></i> UNLOCKED PERK
+      </span>
+    </div>
+
+    <h3 class="text-lg font-bold text-white mb-1">High-Protein Low-Calorie Cheat Sheet</h3>
+    <p class="text-xs text-slate-400 mb-3.5">Thanks for supporting free access to Dayplate! Pick your top protein boosters below:</p>
+
+    <div class="space-y-4 text-xs max-h-72 overflow-y-auto pr-1">
+      
+      <!-- VEGETARIAN SECTION -->
+      <div>
+        <h4 class="font-extrabold text-emerald-400 uppercase tracking-wider text-xs mb-2 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-sm border border-emerald-400 flex items-center justify-center">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          </span>
+          <strong>Vegetarian</strong>
+        </h4>
+        <div class="space-y-2">
+          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+            <div>
+              <p class="font-semibold text-white">🌱 Soya Chunks (50g Dry)</p>
+              <p class="text-slate-400">172 kcal • 16g Carbs</p>
+            </div>
+            <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg">26g Protein</span>
+          </div>
+
+          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+            <div>
+              <p class="font-semibold text-white">🧀 Low-Fat Paneer / Tofu (100g)</p>
+              <p class="text-slate-400">145 kcal • 3g Carbs</p>
+            </div>
+            <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg">20g Protein</span>
+          </div>
+
+          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+            <div>
+              <p class="font-semibold text-white">🥣 Greek Yogurt / Hung Curd (150g)</p>
+              <p class="text-slate-400">130 kcal • 6g Carbs</p>
+            </div>
+            <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg">15g Protein</span>
+          </div>
+
+          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+            <div>
+              <p class="font-semibold text-white">🫘 Roasted Chana / Black Chickpeas (50g)</p>
+              <p class="text-slate-400">180 kcal • 29g Carbs</p>
+            </div>
+            <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg">10g Protein</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NON-VEGETARIAN SECTION -->
+      <div>
+        <h4 class="font-extrabold text-rose-400 uppercase tracking-wider text-xs mb-2 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-sm border border-rose-400 flex items-center justify-center">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+          </span>
+          <strong>Non-Vegetarian</strong>
+        </h4>
+        <div class="space-y-2">
+          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+            <div>
+              <p class="font-semibold text-white">🍗 Chicken Breast (Cooked, 100g)</p>
+              <p class="text-slate-400">165 kcal • 0g Carbs</p>
+            </div>
+            <span class="font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-lg">31g Protein</span>
+          </div>
+
+          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+            <div>
+              <p class="font-semibold text-white">🐟 Rohu / Tilapia / Tuna Fillet (100g)</p>
+              <p class="text-slate-400">128 kcal • 0g Carbs</p>
+            </div>
+            <span class="font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-lg">26g Protein</span>
+          </div>
+
+          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+            <div>
+              <p class="font-semibold text-white">🥚 3 Egg Whites + 1 Whole Egg</p>
+              <p class="text-slate-400">125 kcal • 1g Carbs</p>
+            </div>
+            <span class="font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-lg">17g Protein</span>
+          </div>
+
+          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+            <div>
+              <p class="font-semibold text-white">🍤 Prawns / Shrimp (Cooked, 100g)</p>
+              <p class="text-slate-400">99 kcal • 0g Carbs</p>
+            </div>
+            <span class="font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-lg">24g Protein</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="text-[11px] text-slate-400 mt-4 text-center">
+      💡 Tip: Save your favorite combo using <strong class="text-slate-200">+ Save Form as Preset</strong>!
+    </p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const MONETAG_SMARTLINK = "https://uplcm.com/4/12388944";
+    const UNLOCK_KEY = "dayplate_perk_unlocked";
+    const btn = document.getElementById("side-reward-btn");
+    const label = document.getElementById("side-reward-label");
+    const modal = document.getElementById("reward-cheat-modal");
+    const closeBtn = document.getElementById("close-reward-modal");
+
+    if (!btn || !modal) return;
+
+    if (localStorage.getItem(UNLOCK_KEY) === "true" && label) {
+      label.textContent = "Protein Hacks";
+    }
+
+    btn.addEventListener("click", () => {
+      const isFirstTime = localStorage.getItem(UNLOCK_KEY) !== "true";
+
+      if (typeof gtag === "function") {
+        gtag("event", "protein_hacks_ad_click", {
+          event_category: "monetization",
+          event_label: isFirstTime ? "first_time_unlock" : "repeat_click",
+          ad_zone: "monetag_12388944"
+        });
+      }
+
+      window.open(MONETAG_SMARTLINK, "_blank", "noopener,noreferrer");
+
+      localStorage.setItem(UNLOCK_KEY, "true");
+      if (label) label.textContent = "Protein Hacks";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+
+    const closeModal = () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+  })();
+</script>
+<!-- END: Floating Reward Button + Veg/Non-Veg Cheat Sheet + GA4 Ad Tracking -->
 
 </body>
 </html>
