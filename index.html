@@ -1842,30 +1842,30 @@ function updateTimeGreeting() {
 updateTimeGreeting();
 
 </script>
-<!-- START: Floating Reward Button + Veg/Non-Veg Cheat Sheet + GA4 Ad Tracking -->
+<!-- START: Floating Reward Button (Horizontal Bottom-Left Pill) + Veg/Non-Veg Cheat Sheet + 1-Tap Preset Add + GA4 Tracking -->
 <button id="side-reward-btn"
    type="button"
-   class="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex items-center gap-2 bg-gradient-to-b from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs px-2.5 py-3.5 rounded-l-xl shadow-lg shadow-orange-950/60 border-l border-y border-amber-200/50 transition-all duration-200 hover:pr-4 cursor-pointer"
-   style="writing-mode: vertical-rl; text-orientation: mixed;">
-  <i class="fa-solid fa-gift text-sm animate-bounce" style="writing-mode: horizontal-tb;"></i>
-  <span id="side-reward-label" class="tracking-wide uppercase">Free Protein Hacks</span>
+   class="fixed bottom-4 left-4 z-40 flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs px-3.5 py-2.5 rounded-full shadow-lg shadow-orange-950/60 border border-amber-200/60 transition-transform duration-200 active:scale-95 hover:scale-105 cursor-pointer">
+  <span class="text-sm">🎁</span>
+  <span id="side-reward-label" class="tracking-tight">Free Protein Hacks</span>
 </button>
 
 <!-- Reward Modal -->
 <div id="reward-cheat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
   <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl text-slate-100 relative">
-    <button id="close-reward-modal" type="button" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white text-lg w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 cursor-pointer">
-      <i class="fa-solid fa-xmark"></i>
+    <!-- Visible Close Button -->
+    <button id="close-reward-modal" type="button" aria-label="Close" class="absolute top-3.5 right-3.5 text-slate-200 hover:text-white hover:bg-rose-600/80 font-bold text-base w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 transition cursor-pointer">
+      ✕
     </button>
 
     <div class="flex items-center gap-2.5 mb-2.5">
       <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold px-2.5 py-1 rounded-full">
-        <i class="fa-solid fa-unlock mr-1"></i> UNLOCKED PERK
+        🔓 UNLOCKED PERK
       </span>
     </div>
 
     <h3 class="text-lg font-bold text-white mb-1">High-Protein Low-Calorie Cheat Sheet</h3>
-    <p class="text-xs text-slate-400 mb-3.5">Thanks for supporting free access to Dayplate! Pick your top protein boosters below:</p>
+    <p class="text-xs text-slate-400 mb-3.5">Tap <strong class="text-emerald-400">+ Preset</strong> on any item below to add it straight to your Dayplate quick-add pills:</p>
 
     <div class="space-y-4 text-xs max-h-72 overflow-y-auto pr-1">
       
@@ -1878,36 +1878,44 @@ updateTimeGreeting();
           <strong>Vegetarian</strong>
         </h4>
         <div class="space-y-2">
-          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+          <div class="flex justify-between items-center gap-2 bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
             <div>
               <p class="font-semibold text-white">🌱 Soya Chunks (50g Dry)</p>
-              <p class="text-slate-400">172 kcal • 16g Carbs</p>
+              <p class="text-slate-400">172 kcal • 16g C • <span class="text-emerald-400 font-bold">26g P</span></p>
             </div>
-            <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg">26g Protein</span>
+            <button type="button" data-preset-name="Soya Chunks (50g)" data-preset-cal="172" data-preset-carbs="16" data-preset-protein="26" class="add-cheat-preset shrink-0 font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              + Preset
+            </button>
           </div>
 
-          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+          <div class="flex justify-between items-center gap-2 bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
             <div>
               <p class="font-semibold text-white">🧀 Low-Fat Paneer / Tofu (100g)</p>
-              <p class="text-slate-400">145 kcal • 3g Carbs</p>
+              <p class="text-slate-400">145 kcal • 3g C • <span class="text-emerald-400 font-bold">20g P</span></p>
             </div>
-            <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg">20g Protein</span>
+            <button type="button" data-preset-name="Low-Fat Paneer (100g)" data-preset-cal="145" data-preset-carbs="3" data-preset-protein="20" class="add-cheat-preset shrink-0 font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              + Preset
+            </button>
           </div>
 
-          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+          <div class="flex justify-between items-center gap-2 bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
             <div>
               <p class="font-semibold text-white">🥣 Greek Yogurt / Hung Curd (150g)</p>
-              <p class="text-slate-400">130 kcal • 6g Carbs</p>
+              <p class="text-slate-400">130 kcal • 6g C • <span class="text-emerald-400 font-bold">15g P</span></p>
             </div>
-            <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg">15g Protein</span>
+            <button type="button" data-preset-name="Hung Curd (150g)" data-preset-cal="130" data-preset-carbs="6" data-preset-protein="15" class="add-cheat-preset shrink-0 font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              + Preset
+            </button>
           </div>
 
-          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+          <div class="flex justify-between items-center gap-2 bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
             <div>
-              <p class="font-semibold text-white">🫘 Roasted Chana / Black Chickpeas (50g)</p>
-              <p class="text-slate-400">180 kcal • 29g Carbs</p>
+              <p class="font-semibold text-white">🫘 Roasted Chana (50g)</p>
+              <p class="text-slate-400">180 kcal • 29g C • <span class="text-emerald-400 font-bold">10g P</span></p>
             </div>
-            <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg">10g Protein</span>
+            <button type="button" data-preset-name="Roasted Chana (50g)" data-preset-cal="180" data-preset-carbs="29" data-preset-protein="10" class="add-cheat-preset shrink-0 font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              + Preset
+            </button>
           </div>
         </div>
       </div>
@@ -1921,45 +1929,56 @@ updateTimeGreeting();
           <strong>Non-Vegetarian</strong>
         </h4>
         <div class="space-y-2">
-          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+          <div class="flex justify-between items-center gap-2 bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
             <div>
               <p class="font-semibold text-white">🍗 Chicken Breast (Cooked, 100g)</p>
-              <p class="text-slate-400">165 kcal • 0g Carbs</p>
+              <p class="text-slate-400">165 kcal • 0g C • <span class="text-rose-400 font-bold">31g P</span></p>
             </div>
-            <span class="font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-lg">31g Protein</span>
+            <button type="button" data-preset-name="Chicken Breast (100g)" data-preset-cal="165" data-preset-carbs="0" data-preset-protein="31" class="add-cheat-preset shrink-0 font-bold text-white bg-rose-500 hover:bg-rose-400 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              + Preset
+            </button>
           </div>
 
-          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+          <div class="flex justify-between items-center gap-2 bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
             <div>
-              <p class="font-semibold text-white">🐟 Rohu / Tilapia / Tuna Fillet (100g)</p>
-              <p class="text-slate-400">128 kcal • 0g Carbs</p>
+              <p class="font-semibold text-white">🐟 Rohu / Tilapia / Tuna (100g)</p>
+              <p class="text-slate-400">128 kcal • 0g C • <span class="text-rose-400 font-bold">26g P</span></p>
             </div>
-            <span class="font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-lg">26g Protein</span>
+            <button type="button" data-preset-name="Fish Fillet (100g)" data-preset-cal="128" data-preset-carbs="0" data-preset-protein="26" class="add-cheat-preset shrink-0 font-bold text-white bg-rose-500 hover:bg-rose-400 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              + Preset
+            </button>
           </div>
 
-          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+          <div class="flex justify-between items-center gap-2 bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
             <div>
               <p class="font-semibold text-white">🥚 3 Egg Whites + 1 Whole Egg</p>
-              <p class="text-slate-400">125 kcal • 1g Carbs</p>
+              <p class="text-slate-400">125 kcal • 1g C • <span class="text-rose-400 font-bold">17g P</span></p>
             </div>
-            <span class="font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-lg">17g Protein</span>
+            <button type="button" data-preset-name="3 Egg Whites + 1 Egg" data-preset-cal="125" data-preset-carbs="1" data-preset-protein="17" class="add-cheat-preset shrink-0 font-bold text-white bg-rose-500 hover:bg-rose-400 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              + Preset
+            </button>
           </div>
 
-          <div class="flex justify-between items-center bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+          <div class="flex justify-between items-center gap-2 bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
             <div>
-              <p class="font-semibold text-white">🍤 Prawns / Shrimp (Cooked, 100g)</p>
-              <p class="text-slate-400">99 kcal • 0g Carbs</p>
+              <p class="font-semibold text-white">🍤 Prawns / Shrimp (100g)</p>
+              <p class="text-slate-400">99 kcal • 0g C • <span class="text-rose-400 font-bold">24g P</span></p>
             </div>
-            <span class="font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-lg">24g Protein</span>
+            <button type="button" data-preset-name="Prawns (100g)" data-preset-cal="99" data-preset-carbs="0" data-preset-protein="24" class="add-cheat-preset shrink-0 font-bold text-white bg-rose-500 hover:bg-rose-400 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              + Preset
+            </button>
           </div>
         </div>
       </div>
 
     </div>
 
-    <p class="text-[11px] text-slate-400 mt-4 text-center">
-      💡 Tip: Save your favorite combo using <strong class="text-slate-200">+ Save Form as Preset</strong>!
-    </p>
+    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+      <p class="text-[11px] text-slate-400">Saved items appear in your Quick Presets.</p>
+      <button id="done-reward-modal" type="button" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
+        Done
+      </button>
+    </div>
   </div>
 </div>
 
@@ -1967,10 +1986,13 @@ updateTimeGreeting();
   (function () {
     const MONETAG_SMARTLINK = "https://uplcm.com/4/12388944";
     const UNLOCK_KEY = "dayplate_perk_unlocked";
+    const PRESETS_KEY = "dayplate_custom_presets";
+
     const btn = document.getElementById("side-reward-btn");
     const label = document.getElementById("side-reward-label");
     const modal = document.getElementById("reward-cheat-modal");
     const closeBtn = document.getElementById("close-reward-modal");
+    const doneBtn = document.getElementById("done-reward-modal");
 
     if (!btn || !modal) return;
 
@@ -1991,24 +2013,6 @@ updateTimeGreeting();
 
       window.open(MONETAG_SMARTLINK, "_blank", "noopener,noreferrer");
 
-      localStorage.setItem(UNLOCK_KEY, "true");
-      if (label) label.textContent = "Protein Hacks";
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    });
-
-    const closeModal = () => {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    };
-
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-  })();
-</script>
-<!-- END: Floating Reward Button + Veg/Non-Veg Cheat Sheet + GA4 Ad Tracking -->
 
 </body>
 </html>
